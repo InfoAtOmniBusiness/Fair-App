@@ -1,6 +1,6 @@
 // Fair — watchlist. Auth-gated; redirects to login when no session.
 import { useFocusEffect, useRouter } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import {
   ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View,
 } from "react-native";
@@ -9,16 +9,34 @@ import { useAuth } from "../lib/auth";
 import { C } from "../lib/theme";
 
 export default function WatchlistScreen() {
-  const router = useRouter();
   const { user, loading: authLoading } = useAuth();
+  if (authLoading || !user) return <SignedOutWatchlist loading={authLoading} />;
+  return <UserWatchlist key={user.id} />;
+}
+
+function SignedOutWatchlist({ loading }: { loading: boolean }) {
+  const router = useRouter();
+  useFocusEffect(useCallback(() => {
+    if (!loading) router.replace({ pathname: "/login", params: { next: "/watchlist" } });
+  }, [loading, router]));
+  return <View style={s.center}><ActivityIndicator /></View>;
+}
+
+function UserWatchlist() {
+  const router = useRouter();
+  const generation = useRef(0);
   const [items, setItems] = useState<WatchItem[] | null>(null);
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
+    const mine = ++generation.current;
     try {
-      setItems(await getWatchlist());
+      const result = await getWatchlist();
+      if (mine !== generation.current) return;
+      setItems(result);
       setError("");
     } catch (e) {
+      if (mine !== generation.current) return;
       if (e instanceof AuthRequiredError) {
         router.replace({ pathname: "/login", params: { next: "/watchlist" } });
         return;
@@ -28,24 +46,21 @@ export default function WatchlistScreen() {
   }, [router]);
 
   useFocusEffect(useCallback(() => {
-    if (authLoading) return;
-    if (!user) {
-      router.replace({ pathname: "/login", params: { next: "/watchlist" } });
-      return;
-    }
-    load();
-  }, [authLoading, user, load, router]));
+    void load();
+    return () => { generation.current++; };
+  }, [load]));
 
   const remove = async (item: WatchItem) => {
+    const mine = ++generation.current;
     setItems((cur) => cur?.filter((w) => w.id !== item.id) ?? cur);
     try {
       await removeWatch(item.id);
     } catch {
-      load(); // re-sync on failure rather than guessing state
+      if (mine === generation.current) void load();
     }
   };
 
-  if (authLoading || items === null) {
+  if (items === null) {
     return (
       <View style={s.center}>
         {error

@@ -5,6 +5,7 @@ const BASE = process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:8000/api";
 export type Offer = {
   store: string; kind: "online" | "nearby"; price: number;
   buy_url: string | null; is_affiliate: boolean;
+  source?: string; observed_at?: string; is_demo?: boolean; verification?: string;
 };
 export type Comparison = {
   product: { upc: string; name: string; brand?: string; image_url?: string };
@@ -26,7 +27,10 @@ export type Me = {
 
 // Module-level token, set by AuthProvider on sign-in / session restore.
 let authToken: string | null = null;
-export function setAuthToken(token: string | null) { authToken = token; }
+let sessionVersion = 0;
+let onUnauthorized: (() => void) | null = null;
+export function setAuthToken(token: string | null) { authToken = token; sessionVersion++; }
+export function setUnauthorizedHandler(handler: (() => void) | null) { onUnauthorized = handler; }
 
 export class AuthRequiredError extends Error {
   constructor() { super("Sign in required"); this.name = "AuthRequiredError"; }
@@ -35,29 +39,45 @@ export class AuthRequiredError extends Error {
 async function request<T>(
   path: string,
   init: RequestInit = {},
-  opts: { auth?: boolean } = {}
+  opts: { auth?: boolean; token?: string } = {}
 ): Promise<T> {
   const headers: Record<string, string> = {
     ...(init.headers as Record<string, string> | undefined),
   };
+  const version = sessionVersion;
+  const token = opts.token ?? authToken;
   if (opts.auth) {
-    if (!authToken) throw new AuthRequiredError();
-    headers.Authorization = `Bearer ${authToken}`;
+    if (!token) throw new AuthRequiredError();
+    headers.Authorization = `Bearer ${token}`;
   }
   if (init.body && !headers["Content-Type"]) {
     headers["Content-Type"] = "application/json";
   }
-  const r = await fetch(`${BASE}${path}`, { ...init, headers });
-  if (r.status === 401) throw new AuthRequiredError();
+  const fence = () => {
+    if (opts.auth && !opts.token && version !== sessionVersion) throw new AuthRequiredError();
+  };
+  let r: Response;
+  try { r = await fetch(`${BASE}${path}`, { ...init, headers }); }
+  catch (error) { fence(); throw error; }
+  if (opts.auth && !opts.token && version !== sessionVersion) throw new AuthRequiredError();
+  if (r.status === 401) {
+    if (opts.auth && !opts.token) { setAuthToken(null); onUnauthorized?.(); }
+    throw new AuthRequiredError();
+  }
   if (!r.ok) {
     let detail = `API ${r.status}`;
     try {
       const body = await r.json();
       if (body?.detail) detail = String(body.detail);
     } catch { /* non-JSON error body — keep status text */ }
+    if (opts.auth && !opts.token && version !== sessionVersion) throw new AuthRequiredError();
     throw new Error(detail);
   }
-  return r.json();
+  let data: T;
+  try { data = await r.json(); }
+  catch (error) { fence(); throw error; }
+  if (opts.auth && !opts.token && version !== sessionVersion) throw new AuthRequiredError();
+  return data;
 }
 
 // ---------------------------------------------------------------- products
@@ -99,7 +119,7 @@ export async function apiLogin(email: string, password: string): Promise<string>
   return d.access_token as string;
 }
 
-export const apiMe = () => request<Me>("/auth/me", {}, { auth: true });
+export const apiMe = (token?: string) => request<Me>("/auth/me", {}, { auth: true, token });
 
 export const apiDeleteAccount = () =>
   request<{ status: string; detail: string }>(

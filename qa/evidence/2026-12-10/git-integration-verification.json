@@ -1,0 +1,65 @@
+[
+  {
+    "command": [
+      "python3",
+      "qa/verify-source.py"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"recorded_files\": 33,\n  \"mismatches\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "py_compile",
+      "qa/run-focused.py",
+      "qa/http-sqlite/run.py",
+      "qa/mobile-sdk58/run.py",
+      "qa/verify-source.py"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "qa/run-focused.py",
+      "--prepare-only"
+    ],
+    "exit": 0,
+    "stdout": "Isolated evidence directory: /var/folders/4n/v_mjsyd13z93k7qp1xwx5v1h0000gn/T/fair-focused-qa-s6g56yji\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "qa/http-sqlite/run.py",
+      "--prepare-only"
+    ],
+    "exit": 0,
+    "stdout": "Isolated evidence directory: /var/folders/4n/v_mjsyd13z93k7qp1xwx5v1h0000gn/T/fair-http-sqlite-qa-htsow120\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "qa/mobile-sdk58/run.py",
+      "--prepare-only"
+    ],
+    "exit": 0,
+    "stdout": "Isolated evidence directory: /var/folders/4n/v_mjsyd13z93k7qp1xwx5v1h0000gn/T/fair-mobile-sdk58-qa-juq32_11\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

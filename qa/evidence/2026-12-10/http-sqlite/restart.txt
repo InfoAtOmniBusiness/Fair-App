@@ -1,0 +1,9 @@
+PASS GET /api/auth/me -> 200
+PASS restart identity a
+PASS GET /api/watchlist -> 200
+PASS restart tenant watchlist a
+PASS GET /api/auth/me -> 200
+PASS restart identity b
+PASS GET /api/watchlist -> 200
+PASS restart tenant watchlist b
+{"phase": "restart", "checks": 8, "pass": true}

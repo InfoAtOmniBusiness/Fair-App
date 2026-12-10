@@ -8,10 +8,15 @@ import {
   type ReactNode,
 } from "react";
 import {
-  apiDeleteAccount, apiLogin, apiMe, apiRegister, Me, setAuthToken,
+  apiDeleteAccount, apiLogin, apiMe, apiRegister, Me, setAuthToken, setUnauthorizedHandler,
 } from "./api";
 
+import { Alert } from "react-native";
+import { createSession, createSessionStorage } from "./session";
+
 const TOKEN_KEY = "fair_token";
+// All provider instances using this key share storage ordering and ownership.
+const tokenStorage = createSessionStorage();
 
 type AuthState = {
   user: Me | null;
@@ -28,48 +33,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<Me | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Restore session on launch; a dead/expired token is deleted, not retried.
+  const session = useMemo(() => createSession<Me>({
+    read: () => SecureStore.getItemAsync(TOKEN_KEY),
+    write: (token) => SecureStore.setItemAsync(TOKEN_KEY, token),
+    remove: () => SecureStore.deleteItemAsync(TOKEN_KEY),
+    me: apiMe,
+    publish: (token, me) => { setAuthToken(token); setUser(me); },
+  }, tokenStorage), []);
+
   useEffect(() => {
     let mounted = true;
-    (async () => {
-      try {
-        const token = await SecureStore.getItemAsync(TOKEN_KEY);
-        if (!token) return;
-        setAuthToken(token);
-        const me = await apiMe();
-        if (mounted) setUser(me);
-      } catch {
-        setAuthToken(null);
-        await SecureStore.deleteItemAsync(TOKEN_KEY).catch(() => {});
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    })();
-    return () => { mounted = false; };
-  }, []);
+    const report = (error: unknown) => Alert.alert("Session cleanup", String(error));
+    setUnauthorizedHandler(() => { void session.clear().catch(report); });
+    void session.restore().catch(report).finally(() => {
+      if (mounted) setLoading(false);
+    });
+    return () => {
+      mounted = false;
+      setUnauthorizedHandler(null);
+      session.suspend();
+    };
+  }, [session]);
 
-  const adoptToken = useCallback(async (token: string) => {
-    setAuthToken(token);
-    await SecureStore.setItemAsync(TOKEN_KEY, token);
-    setUser(await apiMe());
-  }, []);
+  const signIn = useCallback((email: string, password: string) =>
+    session.adopt(() => apiLogin(email.trim().toLowerCase(), password)), [session]);
 
-  const signIn = useCallback(async (email: string, password: string) => {
-    await adoptToken(await apiLogin(email.trim().toLowerCase(), password));
-  }, [adoptToken]);
+  const signUp = useCallback((email: string, password: string, consentLocation: boolean) =>
+    session.adopt(() => apiRegister(email.trim().toLowerCase(), password, consentLocation)), [session]);
 
-  const signUp = useCallback(async (
-    email: string, password: string, consentLocation: boolean
-  ) => {
-    await adoptToken(
-      await apiRegister(email.trim().toLowerCase(), password, consentLocation));
-  }, [adoptToken]);
-
-  const signOut = useCallback(async () => {
-    setAuthToken(null);
-    setUser(null);
-    await SecureStore.deleteItemAsync(TOKEN_KEY).catch(() => {});
-  }, []);
+  const signOut = useCallback(() => session.clear(), [session]);
 
   // Apple App Review 5.1.1(v): in-app account deletion.
   const deleteAccount = useCallback(async () => {

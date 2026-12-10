@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+// No real fetch implementation is retained or called.
+globalThis.fetch=async()=>{throw Error('unmocked network prohibited');};
+const api=await import('../../mobile-demo/lib/api.ts');
+let checks=0,cleared=0;
+api.setUnauthorizedHandler(()=>{cleared++;});
+api.setAuthToken('synthetic-A');
+let release;
+globalThis.fetch=()=>new Promise(r=>release=r);
+const old=api.getWatchlist();api.setAuthToken('synthetic-B');
+release({status:200,ok:true,json:async()=>[{id:1}]});
+await assert.rejects(old,api.AuthRequiredError);checks++;
+assert.equal(cleared,0);checks++;
+let body;
+globalThis.fetch=async()=>({status:200,ok:true,json:()=>new Promise(r=>body=r)});
+const decoding=api.getWatchlist();await Promise.resolve();api.setAuthToken('synthetic-C');
+body([{id:2}]);await assert.rejects(decoding,api.AuthRequiredError);checks++;
+globalThis.fetch=async()=>({status:401,ok:false});
+await assert.rejects(api.getWatchlist(),api.AuthRequiredError);checks++;
+assert.equal(cleared,1);checks++;
+await assert.rejects(api.getWatchlist(),api.AuthRequiredError);checks++;
+api.setAuthToken('synthetic-D');
+await assert.rejects(api.apiMe('candidate'),api.AuthRequiredError);checks++;
+assert.equal(cleared,1);checks++;
+globalThis.fetch=async(_url,init)=>{assert.equal(init.headers.Authorization,'Bearer synthetic-D');return {status:200,ok:true,json:async()=>[]};};
+assert.deepEqual(await api.getWatchlist(),[]);checks++;
+console.log(`${checks} synthetic API session checks passed; fetch stub only`);

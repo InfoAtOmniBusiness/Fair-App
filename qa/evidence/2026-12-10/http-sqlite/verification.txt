@@ -1,0 +1,45 @@
+PASS GET /api/watchlist -> 401
+PASS POST /api/auth/register -> 422
+PASS POST /api/auth/register -> 422
+PASS POST /api/auth/register -> 422
+PASS POST /api/auth/register -> 422
+(trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/private/tmp/fair-qa-20261209.7myrTN/venv/lib/python3.13/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+PASS POST /api/auth/register -> 200
+PASS POST /api/auth/register -> 200
+PASS POST /api/auth/register -> 409
+PASS POST /api/auth/login -> 401
+PASS POST /api/auth/login -> 200
+PASS real bcrypt persisted hash
+PASS GET /api/auth/me -> 200
+PASS GET /api/auth/me -> 401
+PASS GET /api/auth/me -> 401
+PASS GET /api/auth/me -> 401
+PASS GET /api/auth/me -> 401
+PASS POST /api/watchlist -> 201
+PASS POST /api/watchlist -> 409
+PASS GET /api/watchlist -> 200
+PASS GET /api/watchlist -> 200
+PASS A item invisible to B
+PASS DELETE /api/watchlist/1 -> 404
+PASS POST /api/watchlist -> 201
+PASS GET /api/privacy/export -> 200
+PASS GET /api/privacy/export -> 200
+PASS export tenant isolation
+PASS POST /api/prices -> 401
+PASS POST /api/prices -> 422
+PASS POST /api/prices -> 201
+PASS GET /api/products/by-upc/000000000001/comparison -> 200
+PASS unverified observation stays unknown
+PASS fresh process HTTP and SQLite persistence
+PASS DELETE /api/auth/account -> 200
+PASS GET /api/auth/me -> 401
+PASS GET /api/watchlist -> 401
+PASS POST /api/auth/login -> 401
+PASS GET /api/watchlist -> 200
+PASS B remains isolated after A deletion
+{"verdict": "PASS", "checks": 38, "evidence": "/private/var/folders/4n/v_mjsyd13z93k7qp1xwx5v1h0000gn/T/fair-http-sqlite-independent-20261210.tfi16pfv"}

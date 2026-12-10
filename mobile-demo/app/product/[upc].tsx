@@ -1,6 +1,6 @@
 // Fair — Price Comparison screen (Expo Router: app/product/[upc].tsx)
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator, Alert, FlatList, Image, Linking, Pressable, StyleSheet,
   Text, TextInput, View,
@@ -8,6 +8,8 @@ import {
 import {
   addWatch, AuthRequiredError, Comparison, getComparison, submitPrice,
 } from "../../lib/api";
+import { useAuth } from "../../lib/auth";
+import { parsePrice } from "../../lib/price";
 
 const VERDICT = {
   green:   { label: "Fair price",      color: "#0B8A5C" },
@@ -18,7 +20,17 @@ const VERDICT = {
 
 export default function ProductScreen() {
   const { upc } = useLocalSearchParams<{ upc: string }>();
+  const { user } = useAuth();
+  return <ProductSession key={JSON.stringify([user?.id ?? null, upc])} upc={upc} />;
+}
+
+function ProductSession({ upc }: { upc: string }) {
   const router = useRouter();
+  const active = useRef(true);
+  useEffect(() => {
+    active.current = true;
+    return () => { active.current = false; };
+  }, []);
   const [data, setData] = useState<Comparison | null>(null);
   const [seen, setSeen] = useState("");
   const [state, setState] = useState<"loading" | "ok" | "notfound" | "error">("loading");
@@ -38,40 +50,49 @@ export default function ProductScreen() {
   }, [router, upc]);
 
   const watch = async () => {
+    const parsed = parsePrice(seen, true);
+    if (!parsed.ok) {
+      Alert.alert("Invalid price", "Enter a positive decimal price or leave the target blank.");
+      return;
+    }
     setBusy("watch");
     try {
-      await addWatch(String(upc), parseFloat(seen) || undefined);
+      await addWatch(String(upc), parsed.value);
+      if (!active.current) return;
       setWatched(true);
     } catch (e) {
+      if (!active.current) return;
       if (!requireAuth(e)) {
         const msg = e instanceof Error ? e.message : "Try again.";
         if (/already/i.test(msg)) setWatched(true);
         else Alert.alert("Couldn't add to watchlist", msg);
       }
     } finally {
-      setBusy("");
+      if (active.current) setBusy("");
     }
   };
 
   const sharePrice = async () => {
-    const price = parseFloat(seen);
-    if (!price || !storeName.trim()) {
+    const parsed = parsePrice(seen);
+    if (!parsed.ok || parsed.value === undefined || !storeName.trim()) {
       Alert.alert("Almost there",
         "Enter the shelf price above and the store name to share it.");
       return;
     }
     setBusy("share");
     try {
-      await submitPrice(String(upc), storeName.trim(), price);
+      await submitPrice(String(upc), storeName.trim(), parsed.value);
+      if (!active.current) return;
       setShared(true);
       setShareOpen(false);
     } catch (e) {
+      if (!active.current) return;
       if (!requireAuth(e)) {
         Alert.alert("Couldn't submit price",
           e instanceof Error ? e.message : "Try again.");
       }
     } finally {
-      setBusy("");
+      if (active.current) setBusy("");
     }
   };
 
@@ -79,10 +100,12 @@ export default function ProductScreen() {
     setState("loading");
     try {
       const d = await getComparison(String(upc), priceSeen);
+      if (!active.current) return;
       if (!d) return setState("notfound");
       setData(d);
       setState("ok");
     } catch {
+      if (!active.current) return;
       setState("error");
     }
   }, [upc]);
@@ -143,7 +166,14 @@ export default function ProductScreen() {
               placeholderTextColor="#8FA39B"
               keyboardType="decimal-pad"
             />
-            <Pressable style={s.btnSm} onPress={() => load(parseFloat(seen) || undefined)}>
+            <Pressable style={s.btnSm} onPress={() => {
+              const parsed = parsePrice(seen, true);
+              if (!parsed.ok) {
+                Alert.alert("Invalid price", "Enter a positive decimal price or leave the field blank.");
+                return;
+              }
+              void load(parsed.value);
+            }}>
               <Text style={s.btnT}>Check</Text>
             </Pressable>
           </View>
@@ -191,21 +221,23 @@ export default function ProductScreen() {
             </View>
           ) : null}
 
-          <Text style={s.section}>Where to buy</Text>
+          <Text style={s.section}>Reported prices (not confirmed offers)</Text>
         </View>
       }
       renderItem={({ item: o }) => (
         <View style={[s.offer, o.price === best && s.best]}>
           <View style={{ flex: 1 }}>
             <Text style={s.store}>{o.store}</Text>
-            <Text style={s.kind}>{o.kind}{o.is_affiliate ? " · affiliate" : ""}</Text>
+            <Text style={s.kind}>{o.kind === "nearby" ? "Store location unverified" : "Online listing"}{o.is_affiliate ? " · affiliate" : ""}</Text>
+            <Text style={s.kind}>{o.is_demo || o.source === "seed" ? "Synthetic demo price" : "Unverified price report"} · source: {o.source ?? "unknown"}</Text>
+            <Text style={s.kind}>Observed: {o.observed_at ?? "unknown"}</Text>
           </View>
           <Text style={[s.price, o.price === best && { color: "#06614A" }]}>
             ${o.price.toFixed(2)}
           </Text>
           {o.buy_url ? (
             <Pressable style={s.buy} onPress={() => Linking.openURL(o.buy_url!)}>
-              <Text style={s.buyT}>Buy</Text>
+              <Text style={s.buyT}>Search retailer</Text>
             </Pressable>
           ) : null}
         </View>
