@@ -1,0 +1,32 @@
+{
+  "pass": 6,
+  "fail": 0,
+  "react": "19.3.0",
+  "scope": "Actual React StrictMode/AuthProvider/ProductScreen rendering and effects. Native components, SecureStore, router and network are controlled boundaries. No native or device acceptance.",
+  "details": [
+    {
+      "name": "real StrictMode provider: signout and remount while login stalls",
+      "pass": true
+    },
+    {
+      "name": "real StrictMode provider: signout and remount while profile stalls",
+      "pass": true
+    },
+    {
+      "name": "real provider replacement: delayed A write cannot delete B credential",
+      "pass": true
+    },
+    {
+      "name": "real rendered product: account switch resets watch/share and draft state",
+      "pass": true
+    },
+    {
+      "name": "real rendered product: delayed A error JSON does not mark B watched or redirect",
+      "pass": true
+    },
+    {
+      "name": "real rendered product: late watch success after UPC switch does not update new product",
+      "pass": true
+    }
+  ]
+}

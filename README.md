@@ -1,3 +1,5 @@
+> Review branch status: the API/mobile corrections in this branch have passed the bounded source, TypeScript, React and HTTP/SQLite gates documented in [qa/README.md](qa/README.md). Native/device and PostgreSQL acceptance remain open. Current comparison responses report an unknown fairness verdict for unverified observations. The legacy captured demo examples below retain their historical seeded colors and are not evidence of current verified retailer prices. API startup now requires an explicitly configured `JWT_SECRET_KEY` of at least 32 UTF-8 bytes. The SDK 58 lock under `qa/mobile-sdk58` is a test runtime only.
+
 # Fair — Working Demo (tested end-to-end)
 
 A real, runnable slice of Fair: scan → product lookup (live OpenFoodFacts) →

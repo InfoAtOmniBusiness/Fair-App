@@ -27,6 +27,9 @@ export default function AccountScreen() {
       <View style={s.center}>
         <Text style={s.h}>You’re not signed in</Text>
         <Text style={s.p}>Sign in to manage your watchlist and data.</Text>
+        <Pressable onPress={() => { void signOut().catch((e) => Alert.alert("Sign out incomplete", String(e))); }}>
+          <Text style={s.rowBtnT}>Clear saved sign-in</Text>
+        </Pressable>
         <Pressable
           style={s.btn}
           onPress={() => router.replace({ pathname: "/login", params: { next: "/account" } })}
@@ -96,7 +99,7 @@ export default function AccountScreen() {
           : <Text style={s.rowBtnT}>Export my data (GDPR)</Text>}
       </Pressable>
 
-      <Pressable style={s.rowBtn} onPress={signOut} disabled={busy !== ""}>
+      <Pressable style={s.rowBtn} onPress={() => { void signOut().catch((e) => Alert.alert("Sign out incomplete", String(e))); }} disabled={busy !== ""}>
         <Text style={s.rowBtnT}>Sign out</Text>
       </Pressable>
 

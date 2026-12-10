@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import os
+import math
+import re
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
@@ -11,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.security import OAuth2PasswordBearer
 from passlib.hash import bcrypt
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field, field_validator
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
@@ -19,7 +21,15 @@ import services as svc
 from db import (Price, Product, Scan, SessionLocal, Store, User,
                 WatchlistItem, init_db)
 
-JWT_SECRET = os.getenv("JWT_SECRET_KEY", "dev-only-secret")
+def require_jwt_secret() -> str:
+    secret = os.getenv("JWT_SECRET_KEY", "")
+    if (len(secret.encode("utf-8")) < 32 or secret != secret.strip()
+            or secret in {"dev-only-secret", "change-me-in-production"}):
+        raise RuntimeError("JWT_SECRET_KEY must be explicitly configured with at least 32 bytes")
+    return secret
+
+
+JWT_SECRET = require_jwt_secret()
 JWT_ALG = "HS256"
 TOKEN_TTL_HOURS = 24
 
@@ -46,8 +56,14 @@ def make_token(user_id: int) -> str:
 
 def current_user(token: str = Depends(oauth2), db: Session = Depends(get_db)) -> User:
     try:
-        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALG])
-        user = db.get(User, int(payload["sub"]))
+        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALG],
+                             options={"require": ["exp", "sub"]})
+        subject, expiry = payload["sub"], payload["exp"]
+        if not isinstance(subject, str) or re.fullmatch(r"[1-9][0-9]*", subject) is None:
+            raise ValueError("Invalid subject")
+        if type(expiry) not in (int, float) or not math.isfinite(expiry):
+            raise ValueError("Invalid expiration")
+        user = db.get(User, int(subject))
     except Exception:
         user = None
     if not user or user.deleted_at:
@@ -55,10 +71,26 @@ def current_user(token: str = Depends(oauth2), db: Session = Depends(get_db)) ->
     return user
 
 
+def valid_password(password: str) -> bool:
+    # Bcrypt accepts at most 72 UTF-8 bytes; reject rather than truncate.
+    try:
+        return 8 <= len(password) and len(password.encode("utf-8")) <= 72 and "\x00" not in password
+    except UnicodeEncodeError:
+        return False
+
+
 # --------------------------------------------------------------------- schemas
 class RegisterIn(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(min_length=8, max_length=72)
+
+    @field_validator("password")
+    @classmethod
+    def password_constraints(cls, value: str) -> str:
+        if not valid_password(value):
+            raise ValueError("Password must be at least 8 characters, at most 72 UTF-8 bytes, and contain no NUL")
+        return value
+
     consent_location: bool = False
     consent_marketing: bool = False
 
@@ -66,12 +98,12 @@ class RegisterIn(BaseModel):
 class PriceIn(BaseModel):
     upc: str
     store_name: str
-    price: float
+    price: float = Field(gt=0, allow_inf_nan=False, strict=True)
 
 
 class WatchIn(BaseModel):
     upc: str
-    target_price: Optional[float] = None
+    target_price: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False, strict=True)
 
 
 # ------------------------------------------------------------------------ auth
@@ -89,6 +121,8 @@ def register(body: RegisterIn, db: Session = Depends(get_db)):
 @app.post("/api/auth/login")
 def login(username: str = Form(...), password: str = Form(...),
           db: Session = Depends(get_db)):
+    if not valid_password(password):
+        raise HTTPException(401, "Incorrect email or password")
     user = db.query(User).filter(User.email == username, User.deleted_at.is_(None)).first()
     if not user or not bcrypt.verify(password, user.password_hash):
         raise HTTPException(401, "Incorrect email or password")
@@ -155,15 +189,14 @@ def product_by_upc(code: str, db: Session = Depends(get_db)):
 
 @app.get("/api/products/by-upc/{code}/comparison")
 def comparison(code: str,
-               price_seen: Optional[float] = Query(None, description="Shelf price the user sees (optional)"),
+               price_seen: Optional[float] = Query(None, gt=0, allow_inf_nan=False, description="Shelf price the user sees (optional)"),
                db: Session = Depends(get_db)):
     prod = _get_or_fetch_product(code, db)
     if not prod:
         raise HTTPException(404, "Product not found")
 
     cutoff_offer = svc.days_ago(14)
-    offers, nearby_current = [], []
-    history_by_store: dict[str, list] = {}
+    offers = []
 
     for store in db.query(Store).all():
         rows = (db.query(Price)
@@ -177,11 +210,11 @@ def comparison(code: str,
         link = svc.affiliate_link(store.retailer_key, prod.upc, prod.name)
         offers.append({"store": store.name, "kind": store.kind,
                        "price": round(latest.price, 2),
-                       "observed_at": str(latest.observed_at),
+                       "observed_at": latest.observed_at.replace(tzinfo=timezone.utc).isoformat(),
+                       "source": latest.source or "unknown",
+                       "is_demo": latest.source == "seed",
+                       "verification": "unverified",
                        "buy_url": link["url"], "is_affiliate": link["is_affiliate"]})
-        if store.kind == "nearby":
-            nearby_current.append(latest.price)
-        history_by_store[store.name] = rows
 
     if not offers:
         return {"product": {"upc": prod.upc, "name": prod.name, "brand": prod.brand,
@@ -192,38 +225,21 @@ def comparison(code: str,
 
     offers.sort(key=lambda o: o["price"])
 
-    # Reference price: the shelf price the user typed, else the median current
-    # nearby price (a stand-in for "the price in front of you" in barcode-only MVP).
-    if price_seen is not None:
-        ref_price = float(price_seen)
-        ref_pool = nearby_current or [o["price"] for o in offers]
-        ref_store_name = min(history_by_store,
-                             key=lambda n: abs(history_by_store[n][-1].price - ref_price))
-    else:
-        pool = sorted(nearby_current) or sorted(o["price"] for o in offers)
-        ref_price = pool[len(pool) // 2]
-        ref_store_name = next((o["store"] for o in offers
-                               if abs(o["price"] - ref_price) < 0.001 and o["kind"] == "nearby"),
-                              offers[0]["store"])
-
-    ref_rows = history_by_store.get(ref_store_name, [])
-    d30c, d180c = svc.days_ago(30), svc.days_ago(180)
-    s30 = [r.price for r in ref_rows if r.observed_at.replace(tzinfo=timezone.utc) >= d30c]
-    s180 = [r.price for r in ref_rows if r.observed_at.replace(tzinfo=timezone.utc) >= d180c]
-
-    fair = svc.fairness_score(ref_price, s30, s180, nearby_current)
-    fair["reference_store"] = ref_store_name
-    fair["reference_source"] = "price_seen" if price_seen is not None else "median_nearby"
-
-    spark = [{"date": r.observed_at.date().isoformat(), "price": round(r.price, 2)}
-             for r in ref_rows][-30:]
-
+    # This candidate has no verified observation or explicit store-selection
+    # pipeline. Do not manufacture a fairness verdict from seeds or submissions.
     return {"product": {"upc": prod.upc, "name": prod.name, "brand": prod.brand,
                         "category": prod.category, "image_url": prod.image_url},
             "offers": offers,
-            "best_nearby": min(nearby_current) if nearby_current else None,
-            "fairness": fair,
-            "history_30d": {ref_store_name: spark}}
+            "best_nearby": None,
+            "fairness": {
+                "verdict": "unknown", "confidence": "low",
+                "reference_store": None,
+                "reference_source": "price_seen" if price_seen is not None else "none",
+                "price_evaluated": price_seen,
+                "explanation": "Prices shown are synthetic demo data or unverified reports, not confirmed retailer offers. "
+                               "Fairness requires verified observations and an identified store. Store locations are not verified.",
+            },
+            "history_30d": {}}
 
 
 @app.post("/api/prices", status_code=201)

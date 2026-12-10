@@ -1,0 +1,262 @@
+{
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "GET /api/watchlist -> 401",
+      "pass": true,
+      "detail": {
+        "actual_status": 401
+      }
+    },
+    {
+      "name": "POST /api/auth/register -> 422",
+      "pass": true,
+      "detail": {
+        "actual_status": 422
+      }
+    },
+    {
+      "name": "POST /api/auth/register -> 422",
+      "pass": true,
+      "detail": {
+        "actual_status": 422
+      }
+    },
+    {
+      "name": "POST /api/auth/register -> 422",
+      "pass": true,
+      "detail": {
+        "actual_status": 422
+      }
+    },
+    {
+      "name": "POST /api/auth/register -> 422",
+      "pass": true,
+      "detail": {
+        "actual_status": 422
+      }
+    },
+    {
+      "name": "POST /api/auth/register -> 200",
+      "pass": true,
+      "detail": {
+        "actual_status": 200
+      }
+    },
+    {
+      "name": "POST /api/auth/register -> 200",
+      "pass": true,
+      "detail": {
+        "actual_status": 200
+      }
+    },
+    {
+      "name": "POST /api/auth/register -> 409",
+      "pass": true,
+      "detail": {
+        "actual_status": 409
+      }
+    },
+    {
+      "name": "POST /api/auth/login -> 401",
+      "pass": true,
+      "detail": {
+        "actual_status": 401
+      }
+    },
+    {
+      "name": "POST /api/auth/login -> 200",
+      "pass": true,
+      "detail": {
+        "actual_status": 200
+      }
+    },
+    {
+      "name": "real bcrypt persisted hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "GET /api/auth/me -> 200",
+      "pass": true,
+      "detail": {
+        "actual_status": 200
+      }
+    },
+    {
+      "name": "GET /api/auth/me -> 401",
+      "pass": true,
+      "detail": {
+        "actual_status": 401
+      }
+    },
+    {
+      "name": "GET /api/auth/me -> 401",
+      "pass": true,
+      "detail": {
+        "actual_status": 401
+      }
+    },
+    {
+      "name": "GET /api/auth/me -> 401",
+      "pass": true,
+      "detail": {
+        "actual_status": 401
+      }
+    },
+    {
+      "name": "GET /api/auth/me -> 401",
+      "pass": true,
+      "detail": {
+        "actual_status": 401
+      }
+    },
+    {
+      "name": "POST /api/watchlist -> 201",
+      "pass": true,
+      "detail": {
+        "actual_status": 201
+      }
+    },
+    {
+      "name": "POST /api/watchlist -> 409",
+      "pass": true,
+      "detail": {
+        "actual_status": 409
+      }
+    },
+    {
+      "name": "GET /api/watchlist -> 200",
+      "pass": true,
+      "detail": {
+        "actual_status": 200
+      }
+    },
+    {
+      "name": "GET /api/watchlist -> 200",
+      "pass": true,
+      "detail": {
+        "actual_status": 200
+      }
+    },
+    {
+      "name": "A item invisible to B",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "DELETE /api/watchlist/1 -> 404",
+      "pass": true,
+      "detail": {
+        "actual_status": 404
+      }
+    },
+    {
+      "name": "POST /api/watchlist -> 201",
+      "pass": true,
+      "detail": {
+        "actual_status": 201
+      }
+    },
+    {
+      "name": "GET /api/privacy/export -> 200",
+      "pass": true,
+      "detail": {
+        "actual_status": 200
+      }
+    },
+    {
+      "name": "GET /api/privacy/export -> 200",
+      "pass": true,
+      "detail": {
+        "actual_status": 200
+      }
+    },
+    {
+      "name": "export tenant isolation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "POST /api/prices -> 401",
+      "pass": true,
+      "detail": {
+        "actual_status": 401
+      }
+    },
+    {
+      "name": "POST /api/prices -> 422",
+      "pass": true,
+      "detail": {
+        "actual_status": 422
+      }
+    },
+    {
+      "name": "POST /api/prices -> 201",
+      "pass": true,
+      "detail": {
+        "actual_status": 201
+      }
+    },
+    {
+      "name": "GET /api/products/by-upc/000000000001/comparison -> 200",
+      "pass": true,
+      "detail": {
+        "actual_status": 200
+      }
+    },
+    {
+      "name": "unverified observation stays unknown",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "fresh process HTTP and SQLite persistence",
+      "pass": true,
+      "detail": {
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "DELETE /api/auth/account -> 200",
+      "pass": true,
+      "detail": {
+        "actual_status": 200
+      }
+    },
+    {
+      "name": "GET /api/auth/me -> 401",
+      "pass": true,
+      "detail": {
+        "actual_status": 401
+      }
+    },
+    {
+      "name": "GET /api/watchlist -> 401",
+      "pass": true,
+      "detail": {
+        "actual_status": 401
+      }
+    },
+    {
+      "name": "POST /api/auth/login -> 401",
+      "pass": true,
+      "detail": {
+        "actual_status": 401
+      }
+    },
+    {
+      "name": "GET /api/watchlist -> 200",
+      "pass": true,
+      "detail": {
+        "actual_status": 200
+      }
+    },
+    {
+      "name": "B remains isolated after A deletion",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "scope": "Real FastAPI ASGI TestClient, SQLAlchemy SQLite file, bcrypt, Pydantic EmailStr, JWT, two synthetic accounts, fresh Python process persistence. No network listener, live APIs, customer data, PostgreSQL or native Expo."
+}

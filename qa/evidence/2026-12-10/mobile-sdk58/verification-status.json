@@ -1,0 +1,35 @@
+{
+  "stage": "completed",
+  "workspace": "/private/tmp/fair-mobile-runtime-20261210.6xwe8e4_",
+  "wrapper_pid": null,
+  "results": {
+    "npm-ci": {
+      "reconciled": "installer exited; log reports543packages added; original wrapper lost exitcode due disk probe timeout"
+    },
+    "npm-ls": {
+      "exit": 0,
+      "seconds": 3.68
+    },
+    "typecheck": {
+      "exit": 0,
+      "seconds": 6.69
+    },
+    "expo-compatibility": {
+      "exit": 0,
+      "seconds": 0.96
+    },
+    "react-lifecycle": {
+      "exit": 0,
+      "seconds": 2.5
+    },
+    "expo-online-compatibility": {
+      "exit": 0,
+      "seconds": 0.92
+    }
+  },
+  "workspace_kib": 658160,
+  "exact_installed_direct_versions_match": true,
+  "source_changes": [
+    "package.json"
+  ]
+}

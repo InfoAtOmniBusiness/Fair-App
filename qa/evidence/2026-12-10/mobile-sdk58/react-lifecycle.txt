@@ -1,0 +1,17 @@
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+PASS real StrictMode provider: signout and remount while login stalls
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+PASS real StrictMode provider: signout and remount while profile stalls
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+PASS real provider replacement: delayed A write cannot delete B credential
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+PASS real rendered product: account switch resets watch/share and draft state
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+PASS real rendered product: delayed A error JSON does not mark B watched or redirect
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+PASS real rendered product: late watch success after UPC switch does not update new product
+{"pass":6,"fail":0,"react":"19.3.0"}

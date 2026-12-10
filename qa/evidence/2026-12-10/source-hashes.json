@@ -1,0 +1,52 @@
+{
+  "candidate": "fair-session-repair-20261210.ght7p4/candidate",
+  "base_branch": "phase-1",
+  "base_commit": "e7e65a8cb66e2b6f62fe157378e39a12e45ff227",
+  "source_files": {
+    "api/db.py": "91eee716302f326a92aa7b526097b23122d75838a8e2398c469af36e30033c29",
+    "api/index.py": "616bad1521fdb96ebb0cb8455248991d5818c10053ef46cf888f10da5cf1b108",
+    "api/main.py": "6a4d0d886eec421c07f0c1c373eceba312e9a380c830a2b34837cad14e0fb56c",
+    "api/requirements.txt": "6857a24133af441cb40a9b4480beb95efd678f5834eaaab50fedfd9962eea096",
+    "api/seed.py": "bb8f00238d78f4025c96e41c64327250fd890697b0f10b25dba787d5c2f520c4",
+    "api/services.py": "fe6a0c4f75579005ff5b180a1be20a9891cd3b7f76c87b107f7622ac9f320e2e",
+    "api/smoke_test.py": "595b9294cfebdef1d6b07359993cd4435aea2b00152c41a66e4c19d8d89b7c7a",
+    "api/static/embedded_data.json": "b30a998c12ee499de4d3366f5694516e84aee090aa4ce4ffc56d3c19ecc4e2f0",
+    "mobile-demo/app.json": "c4de5d486b656c4da957139c9aa2d3783e65bdb030d22680a34559efac6af536",
+    "mobile-demo/app/_layout.tsx": "1949fae3bc843b54e4c96daf0bb344633026144e24b1677dc33f749f19b1bffa",
+    "mobile-demo/app/account.tsx": "d4b273122517e9f961a2cdd852dc26d8e68e2f4fc846d04051c837824679a6ec",
+    "mobile-demo/app/index.tsx": "4fef0334721c4ee7d00aa3bdfe6bda469821d73a583402b97354bd03b30c241e",
+    "mobile-demo/app/login.tsx": "1bf0140345dea6f27dd58ac6f8b5196f7dcf3d3edbd7da41809a34498408a257",
+    "mobile-demo/app/product/[upc].tsx": "d70a872eaff879ad28ae0ea60a07a64fdf1a207c8949adfb88d45e159a515aec",
+    "mobile-demo/app/register.tsx": "64fb9d6e433dcca16274b747af3f774f0e009318a44433261f1b1118448f3cb6",
+    "mobile-demo/app/watchlist.tsx": "e93388cd4e89155c4361490d1d2f27181063c3f0ffd4623d58a61e0496fc3d59",
+    "mobile-demo/eas.json": "e30dc0f44e711fd63f4297ef7fb95125bd40c468983138a0307e482c1ae15759",
+    "mobile-demo/lib/api.ts": "c0e753e6deec94f9ccd911fb992bbe885fbd677771a5f1c4aefc4c25b315b7d8",
+    "mobile-demo/lib/auth.tsx": "db5e0456b05c5e81363bbe2c239955ad1bd765a590e55ec1dbe542e27b5d82d0",
+    "mobile-demo/lib/price.ts": "00ea1d79afbe45b14c4b3cf25aff0d17df9b4feaf08e016688d5eafee3e8ea29",
+    "mobile-demo/lib/session.ts": "d744645d4217542ff6ff8976e1adb7cf878bcec7ef966632b764c3965d9c9349",
+    "mobile-demo/lib/theme.ts": "4d7cd078a3c5573e2031042cb2b551b3d2cf68cf00a2c420fb382ec3d59350e7",
+    "mobile-demo/package.json": "2dac39b3a60f2275e70f7b6396013172fba90dd5609607a936c17849511e8d26",
+    "mobile-demo/scripts/check-release-env.mjs": "1d1ac6f8db02d15ac9cf7dac8d5864316669eefff4350b3fb4d2d4f9eccfca6f",
+    "mobile-demo/tsconfig.json": "782e9723695b07c81a0bf933117943d28789244699f4e17536a5780c25a567f1",
+    "review-tests/auth-constraints.py": "09a9904aaec19bbb46bd00806218b485dfd93c4773c69d50b0e1320a985fcfc5",
+    "review-tests/guard-test.py": "7276921f855eead5ef1021f41b67eb4b8c0535dc4745cccd3844c1e956f8dd3e",
+    "review-tests/mobile/api-session-test.mjs": "607e5a3f213ef19dde07e23ce4e6d56bfb1434bc68cd7dbb2c1f1ec1128dfb3a",
+    "review-tests/mobile/race-test.mjs": "5702b8eba00f223584c05ac24650d844ccfbd77b7695b2014ee712d6388e0506",
+    "review-tests/mobile/session-test.mjs": "afad8024bbe3d1fd9a5846fab5a8f95d06493c53074ac7d57adc1dd7e717065d",
+    "review-tests/mobile/test.mjs": "0737cbfd1dd509f388afad76653125870402c7de90e518d6c1ca1b67439beb7a",
+    "review-tests/network_guard.py": "5ffcd26ca0b92192faf66b18ba314ec42974b74d40dadba179f6b34648ffa577",
+    "review-tests/provenance-test.py": "65693bef31957cd000c80f8c5d0ef4b14610de7b29d297bae5382e1687d2a3d8"
+  },
+  "qa_runtime_only": {
+    "directory": "qa/mobile-sdk58",
+    "package_sha256": "2b93425903d063bdb725d475a086a5c49179ae726f2b887342fbf0a9b4b1a548",
+    "lock_sha256": "c66cbba90abe94a87229488a8e6dfbeff68dcb240a248d667c09ad8a7c02587d"
+  },
+  "excluded_legacy_fixture_files": [
+    "catalog-rehearsal.py",
+    "api-price-regression.py",
+    "comparison-regression.py",
+    "api-pg-restart.py"
+  ],
+  "excluded_reason": "Not part of the accepted regression set; no PostgreSQL acceptance claim."
+}
