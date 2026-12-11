@@ -1,0 +1,12 @@
+test_entrypoint_refuses_before_import_or_network (__main__.Guards.test_entrypoint_refuses_before_import_or_network) ... ok
+test_missing_directory (__main__.Guards.test_missing_directory) ... ok
+test_permissions (__main__.Guards.test_permissions) ... ok
+test_rejected_inputs (__main__.Guards.test_rejected_inputs) ... ok
+test_symlink (__main__.Guards.test_symlink) ... ok
+test_valid_offline_target (__main__.Guards.test_valid_offline_target) ... ok
+test_wrong_owner (__main__.Guards.test_wrong_owner) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.070s
+
+OK

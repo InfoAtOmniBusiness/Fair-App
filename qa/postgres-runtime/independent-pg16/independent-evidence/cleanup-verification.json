@@ -1,0 +1,7 @@
+{
+  "cluster_absent": true,
+  "remaining_cluster_processes": [],
+  "transient_unit_state": "LoadState=not-found\nActiveState=inactive\nSubState=dead",
+  "uid": 1001,
+  "independent_result_sha256": "d8f05e592106490afc0c1ef978a3be42c423e5dbf978559c23c1a7b2d6bd7da1"
+}

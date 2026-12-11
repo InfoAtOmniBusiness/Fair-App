@@ -1,0 +1,7 @@
+{
+  "author_worktree": "/tmp/fair-pr1-postgres-acceptance",
+  "base_commit": "ecdd53256e5aa5f4ba18c7738882401dc05983aa",
+  "status": "?? qa/postgres-runtime/\n",
+  "all_author_source_hashes_unchanged": true,
+  "author_status_sha256": "b2586cf5f217bf46eefcc35dc0e53759b58944f065d01b34c5cce00f5a9f65b4"
+}

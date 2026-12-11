@@ -1,0 +1,153 @@
+{
+  "classification": "Independent reviewer execution of exact author harness and API source",
+  "base_commit": "ecdd53256e5aa5f4ba18c7738882401dc05983aa",
+  "started_at_utc": "2026-12-11T02:46:28.245438+00:00",
+  "uid": 1001,
+  "run_id": "89017e6c783c9eca",
+  "cluster": "/tmp/fair-pg-disposable-89017e6c783c9eca",
+  "packet": "/home/magnus-cc/fair-pr1-pg16-independent-jpuegth5",
+  "database": "fair_acceptance_89017e6c783c9eca",
+  "source_sha256": {
+    "api/db.py": "91eee716302f326a92aa7b526097b23122d75838a8e2398c469af36e30033c29",
+    "api/index.py": "616bad1521fdb96ebb0cb8455248991d5818c10053ef46cf888f10da5cf1b108",
+    "api/main.py": "6a4d0d886eec421c07f0c1c373eceba312e9a380c830a2b34837cad14e0fb56c",
+    "api/requirements.txt": "6857a24133af441cb40a9b4480beb95efd678f5834eaaab50fedfd9962eea096",
+    "api/seed.py": "bb8f00238d78f4025c96e41c64327250fd890697b0f10b25dba787d5c2f520c4",
+    "api/services.py": "fe6a0c4f75579005ff5b180a1be20a9891cd3b7f76c87b107f7622ac9f320e2e",
+    "api/smoke_test.py": "595b9294cfebdef1d6b07359993cd4435aea2b00152c41a66e4c19d8d89b7c7a",
+    "qa/postgres-runtime/README.md": "b027cd87aaa6490d7eebf198260aff389d4ee25c1fd4e6eebf7da29fac50372f",
+    "qa/postgres-runtime/SHA256SUMS": "36bff10b2cadc693614250642348cba779cebb5d38ba3d86f8c46486a973977e",
+    "qa/postgres-runtime/evidence/author-status.json": "b2586cf5f217bf46eefcc35dc0e53759b58944f065d01b34c5cce00f5a9f65b4",
+    "qa/postgres-runtime/evidence/offline-guards.txt": "8fc02619eb2e7432b824433e464d04a0e8761c5afa5a1c9a7c20363bce96ecb6",
+    "qa/postgres-runtime/evidence/syntax.txt": "4f6322540c316885ca893bf212420c1547410925af629910fd7cd9468a5fd314",
+    "qa/postgres-runtime/guard.py": "d53ef22b148e351a27cd6dd176fa2261d6b4073146960fd32f1d5a01c64838b3",
+    "qa/postgres-runtime/run.py": "56682225e18cdc98cb509c2222d1d827aee2d4726fbc595450275003f43770aa",
+    "qa/postgres-runtime/test-guards.py": "bd7e75efdc03919e3d1fe182e5becd809ea0cc01e0e2d47f1a322ee1ceed1705"
+  },
+  "runtime_provider_or_http_calls": 0,
+  "network_boundary": "Inherited systemd AF_UNIX-only seccomp; no TCP listener",
+  "dependency_wheels": [
+    {
+      "package": "psycopg",
+      "version": "3.2.3",
+      "filename": "psycopg-3.2.3-py3-none-any.whl",
+      "bytes": 197934,
+      "sha256": "644d3973fe26908c73d4be746074f6e5224b03c1101d302d9a53bf565ad64907",
+      "index_metadata_url": "https://pypi.org/pypi/psycopg/3.2.3/json",
+      "wheel_url": "https://files.pythonhosted.org/packages/ce/21/534b8f5bd9734b7a2fcd3a16b1ee82ef6cad81a4796e95ebf4e0c6a24119/psycopg-3.2.3-py3-none-any.whl"
+    },
+    {
+      "package": "psycopg-binary",
+      "version": "3.2.3",
+      "filename": "psycopg_binary-3.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 4188374,
+      "sha256": "64a607e630d9f4b2797f641884e52b9f8e239d35943f51bef817a384ec1678fe",
+      "index_metadata_url": "https://pypi.org/pypi/psycopg-binary/3.2.3/json",
+      "wheel_url": "https://files.pythonhosted.org/packages/9f/5f/8afc32b60ee8bc5c4af51e7cf6c42d93a989a09609524d0a393106e300cd/psycopg_binary-3.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    }
+  ],
+  "source_changes": [],
+  "status": "PASS",
+  "address_family_probe": {
+    "2": {
+      "blocked": true,
+      "errno": 97
+    },
+    "10": {
+      "blocked": true,
+      "errno": 97
+    }
+  },
+  "cgroup_limits": {
+    "memory.max": "536870912",
+    "pids.max": "64",
+    "cpu.max": "50000 100000"
+  },
+  "unit": "fair-pr1-pg16-jpuegth5.service",
+  "all_direct_requirement_pins_match": true,
+  "harness_syntax_files": 3,
+  "independent_offline_guard_methods_passed": 7,
+  "postgres_version": "postgres (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+  "cluster_identity": {
+    "database": "postgres",
+    "role": "fair_fixture_admin",
+    "data_directory": "/tmp/fair-pg-disposable-89017e6c783c9eca/data",
+    "listen_addresses": "",
+    "socket_directory": "/tmp/fair-pg-disposable-89017e6c783c9eca",
+    "tcp_address": null,
+    "version": "PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit"
+  },
+  "harness_exit": 0,
+  "harness_result": {
+    "scope": "author work, not independent QA",
+    "source_sha256": {
+      "api/db.py": "91eee716302f326a92aa7b526097b23122d75838a8e2398c469af36e30033c29",
+      "api/index.py": "616bad1521fdb96ebb0cb8455248991d5818c10053ef46cf888f10da5cf1b108",
+      "api/main.py": "6a4d0d886eec421c07f0c1c373eceba312e9a380c830a2b34837cad14e0fb56c",
+      "api/seed.py": "bb8f00238d78f4025c96e41c64327250fd890697b0f10b25dba787d5c2f520c4",
+      "api/services.py": "fe6a0c4f75579005ff5b180a1be20a9891cd3b7f76c87b107f7622ac9f320e2e",
+      "api/smoke_test.py": "595b9294cfebdef1d6b07359993cd4435aea2b00152c41a66e4c19d8d89b7c7a",
+      "qa/postgres-runtime/guard.py": "d53ef22b148e351a27cd6dd176fa2261d6b4073146960fd32f1d5a01c64838b3",
+      "qa/postgres-runtime/run.py": "56682225e18cdc98cb509c2222d1d827aee2d4726fbc595450275003f43770aa",
+      "qa/postgres-runtime/test-guards.py": "bd7e75efdc03919e3d1fe182e5becd809ea0cc01e0e2d47f1a322ee1ceed1705"
+    },
+    "restart_boundary": "API Python processes only; PostgreSQL server not restarted",
+    "phases": [
+      {
+        "phase": "create",
+        "exit": 0
+      },
+      {
+        "phase": "restart-delete",
+        "exit": 0
+      },
+      {
+        "phase": "restart-deleted",
+        "exit": 0
+      }
+    ],
+    "status": "PASS"
+  },
+  "harness_assertions_by_phase": {
+    "create": 10,
+    "restart-delete": 23,
+    "restart-deleted": 10
+  },
+  "postconditions_before_server_restart": {
+    "database": "fair_acceptance_89017e6c783c9eca",
+    "role": "magnus-cc",
+    "superuser": "off",
+    "tcp_address": null,
+    "statement_timeout": "5s",
+    "users": 2,
+    "active_users": 1,
+    "deleted_users": 1,
+    "anonymized_accounts": 1,
+    "watches": 1,
+    "b_watches": 1,
+    "anonymous_a_scans": 1,
+    "owned_b_scans": 1,
+    "products": 1
+  },
+  "orderly_server_restart_assertions_passed": 10,
+  "postconditions_after_server_restart": {
+    "database": "fair_acceptance_89017e6c783c9eca",
+    "role": "magnus-cc",
+    "superuser": "off",
+    "tcp_address": null,
+    "statement_timeout": "5s",
+    "users": 2,
+    "active_users": 1,
+    "deleted_users": 1,
+    "anonymized_accounts": 1,
+    "watches": 1,
+    "b_watches": 1,
+    "anonymous_a_scans": 1,
+    "owned_b_scans": 1,
+    "products": 1
+  },
+  "source_unchanged_after_runtime": true,
+  "cluster_stopped": true,
+  "owned_cluster_removed": true,
+  "finished_at_utc": "2026-12-11T02:46:49.530302+00:00"
+}

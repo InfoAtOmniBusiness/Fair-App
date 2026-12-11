@@ -1,0 +1,8 @@
+TimeoutStopUSec=15s
+RuntimeMaxUSec=4min
+CPUQuotaPerSecUSec=500ms
+MemoryMax=536870912
+TasksMax=64
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+KillMode=control-group

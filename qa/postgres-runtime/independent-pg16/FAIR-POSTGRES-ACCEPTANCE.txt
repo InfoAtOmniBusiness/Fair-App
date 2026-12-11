@@ -1,0 +1,105 @@
+FAIR POSTGRESQL ACCEPTANCE — INDEPENDENT REVIEW
+Result: PASS
+Base commit: ecdd53256e5aa5f4ba18c7738882401dc05983aa
+Execution: 2026-12-11 02:46:28–02:46:49 UTC
+Reviewer packet: /home/magnus-cc/fair-pr1-pg16-independent-jpuegth5
+Mac review copy: /tmp/fair-pr1-pg16-independent-rr6iur_0
+
+ACCEPTED SCOPE
+The exact unmodified author harness ran against PostgreSQL 16.16 through
+psycopg 3.2.3, SQLAlchemy 2.0.36 and FastAPI TestClient. Every direct dependency
+pin in api/requirements.txt matched. The tracked API source matched the
+specified Git commit byte-for-byte before transfer.
+
+Independent offline validation: 3 harness Python files parsed and 7 guard
+test methods passed. Runtime results:
+- create: 10 passing assertions
+- restart-delete: 23 passing assertions
+- restart-deleted: 10 passing assertions
+- another restart-deleted invocation after an orderly PostgreSQL server
+  stop/start: 10 passing assertions
+
+The 43 original checks covered authentication, persisted bcrypt hashes,
+per-account watchlists, duplicate-watch rejection, cross-account deletion
+rejection, owner removal, export isolation, account anonymization, removed
+watches, anonymized scans, rejected login and tokens for a deleted account,
+and preservation of the second account.
+
+Independent SQL postconditions were identical before and after the server
+restart: 2 users, 1 active user, 1 anonymized deleted user, 1 watch belonging to
+B with target 3.0, 1 anonymous A scan, 1 B-owned scan, and 1 synthetic product.
+
+ISOLATION AND CLEANUP
+UID 1001 created a fresh mode-0700 cluster and a synthetic database.
+The API role was a database owner without superuser, create-database,
+create-role, replication or bypass-RLS privileges.
+Peer authentication and a private Unix socket were used.
+PostgreSQL listen_addresses was empty. No TCP listener opened.
+Inherited seccomp rejected AF_INET and AF_INET6 socket creation with errno 97.
+The transient user unit enforced:
+- MemoryMax: 536870912 bytes
+- TasksMax: 64
+- CPUQuota: 50 percent
+- RuntimeMaxSec: 240
+- NoNewPrivileges: enabled
+- KillMode: control-group
+Database statement timeout was 5 seconds, lock timeout 2 seconds, and idle
+transaction timeout 10 seconds.
+
+The database directory and socket belonged to:
+  /tmp/fair-pg-disposable-89017e6c783c9eca
+
+The reviewer stopped the server, verified its stopped state and absent
+socket, checked the ownership marker, and removed only this owned cluster.
+A separate post-run check found no remaining cluster processes or directory.
+The transient unit was not-found / inactive / dead.
+
+SOURCE AND DEPENDENCIES
+Original author worktree remains untouched:
+  /tmp/fair-pr1-postgres-acceptance
+Its Git status remains:
+  ?? qa/postgres-runtime/
+All transferred source hashes match the original author tree after execution.
+No source changes, commits, pushes, merges or deployments were made.
+
+The pre-existing Fair venv was copied into the new reviewer packet.
+Only the missing exact psycopg 3.2.3 and psycopg-binary 3.2.3 wheels were
+downloaded from the public PyPI index into this separate packet.
+Each downloaded wheel matched its published SHA-256 digest.
+The existing Fair venv was not modified.
+Runtime provider and network HTTP calls: zero.
+No live database, app credentials or real user data were accessed.
+
+NONBLOCKING DIAGNOSTICS
+libpq warned that /dev/null is not a plain password file. The harness
+explicitly selected this path, and peer authentication completed without
+password lookup. No fallback credential file was used.
+Pinned passlib 1.7.4 emitted its trapped bcrypt-version-probe diagnostic with
+bcrypt 4.2.1. Password hashing, password verification and login all passed.
+The full diagnostics are preserved in phase logs. Neither warning caused
+a test failure. No source or dependency pins were changed to hide them.
+
+REMAINING SCOPE
+This result closes the author PostgreSQL runtime execution gap and adds
+evidence for orderly PostgreSQL server restart persistence.
+Crash durability, concurrent write behavior, production HTTP/deployment
+behavior, physical-device Expo/SecureStore behavior, native build/release
+preflight, and verified retailer/location ingestion remain outside this run.
+Existing SQLite/mobile evidence was preserved and was not rerun.
+
+KEY RECEIPTS
+independent-evidence/independent-result.json
+SHA-256: d8f05e592106490afc0c1ef978a3be42c423e5dbf978559c23c1a7b2d6bd7da1
+independent-evidence/cleanup-verification.json
+independent-evidence/harness/results.json
+independent-evidence/harness/create.log
+independent-evidence/harness/restart-delete.log
+independent-evidence/harness/restart-deleted.log
+independent-evidence/after-postgres-server-restart.log
+independent-evidence/postconditions-before-restart.json
+independent-evidence/postconditions-after-restart.json
+run-independent-pg16.py
+SHA-256: f576dcfff57651a2e06001bd052d0b304b3f76ad9f995c55d1c28c2195d1823c
+TRANSFER-MANIFEST.json
+dependency-wheels.json
+author-preservation-verification.json
