@@ -1,0 +1,4 @@
+Processing ./fair-pr1-pg16-independent-jpuegth5/wheels/psycopg-3.2.3-py3-none-any.whl
+Processing ./fair-pr1-pg16-independent-jpuegth5/wheels/psycopg_binary-3.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Installing collected packages: psycopg-binary, psycopg
+Successfully installed psycopg-3.2.3 psycopg-binary-3.2.3

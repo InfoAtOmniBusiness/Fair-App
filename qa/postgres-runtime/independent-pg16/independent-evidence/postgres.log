@@ -1,0 +1,26 @@
+2026-12-11 02:46:31.237 UTC [2573577] LOG:  too many background workers
+2026-12-11 02:46:31.237 UTC [2573577] DETAIL:  Up to 0 background workers can be registered with the current settings.
+2026-12-11 02:46:31.237 UTC [2573577] HINT:  Consider increasing the configuration parameter "max_worker_processes".
+2026-12-11 02:46:31.246 UTC [2573577] LOG:  starting PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-12-11 02:46:31.247 UTC [2573577] LOG:  listening on Unix socket "/tmp/fair-pg-disposable-89017e6c783c9eca/.s.PGSQL.5432"
+2026-12-11 02:46:31.254 UTC [2573580] LOG:  database system was shut down at 2026-12-11 02:46:30 UTC
+2026-12-11 02:46:31.263 UTC [2573577] LOG:  database system is ready to accept connections
+2026-12-11 02:46:46.069 UTC [2573577] LOG:  received fast shutdown request
+2026-12-11 02:46:46.073 UTC [2573577] LOG:  aborting any active transactions
+2026-12-11 02:46:46.084 UTC [2573578] LOG:  shutting down
+2026-12-11 02:46:46.093 UTC [2573578] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 02:46:46.201 UTC [2573578] LOG:  checkpoint complete: wrote 990 buffers (48.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.062 s, sync=0.038 s, total=0.117 s; sync files=347, longest=0.004 s, average=0.001 s; distance=4522 kB, estimate=4522 kB; lsn=0/196BC78, redo lsn=0/196BC78
+2026-12-11 02:46:46.230 UTC [2573577] LOG:  database system is shut down
+2026-12-11 02:46:46.312 UTC [2574345] LOG:  too many background workers
+2026-12-11 02:46:46.312 UTC [2574345] DETAIL:  Up to 0 background workers can be registered with the current settings.
+2026-12-11 02:46:46.312 UTC [2574345] HINT:  Consider increasing the configuration parameter "max_worker_processes".
+2026-12-11 02:46:46.318 UTC [2574345] LOG:  starting PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-12-11 02:46:46.328 UTC [2574345] LOG:  listening on Unix socket "/tmp/fair-pg-disposable-89017e6c783c9eca/.s.PGSQL.5432"
+2026-12-11 02:46:46.338 UTC [2574348] LOG:  database system was shut down at 2026-12-11 02:46:46 UTC
+2026-12-11 02:46:46.344 UTC [2574345] LOG:  database system is ready to accept connections
+2026-12-11 02:46:49.362 UTC [2574345] LOG:  received fast shutdown request
+2026-12-11 02:46:49.367 UTC [2574345] LOG:  aborting any active transactions
+2026-12-11 02:46:49.374 UTC [2574346] LOG:  shutting down
+2026-12-11 02:46:49.376 UTC [2574346] LOG:  checkpoint starting: shutdown immediate
+2026-12-11 02:46:49.389 UTC [2574346] LOG:  checkpoint complete: wrote 6 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.005 s, sync=0.003 s, total=0.016 s; sync files=3, longest=0.002 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/196BCF0, redo lsn=0/196BCF0
+2026-12-11 02:46:49.430 UTC [2574345] LOG:  database system is shut down

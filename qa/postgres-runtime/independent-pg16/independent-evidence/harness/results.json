@@ -1,0 +1,30 @@
+{
+  "scope": "author work, not independent QA",
+  "source_sha256": {
+    "api/db.py": "91eee716302f326a92aa7b526097b23122d75838a8e2398c469af36e30033c29",
+    "api/index.py": "616bad1521fdb96ebb0cb8455248991d5818c10053ef46cf888f10da5cf1b108",
+    "api/main.py": "6a4d0d886eec421c07f0c1c373eceba312e9a380c830a2b34837cad14e0fb56c",
+    "api/seed.py": "bb8f00238d78f4025c96e41c64327250fd890697b0f10b25dba787d5c2f520c4",
+    "api/services.py": "fe6a0c4f75579005ff5b180a1be20a9891cd3b7f76c87b107f7622ac9f320e2e",
+    "api/smoke_test.py": "595b9294cfebdef1d6b07359993cd4435aea2b00152c41a66e4c19d8d89b7c7a",
+    "qa/postgres-runtime/guard.py": "d53ef22b148e351a27cd6dd176fa2261d6b4073146960fd32f1d5a01c64838b3",
+    "qa/postgres-runtime/run.py": "56682225e18cdc98cb509c2222d1d827aee2d4726fbc595450275003f43770aa",
+    "qa/postgres-runtime/test-guards.py": "bd7e75efdc03919e3d1fe182e5becd809ea0cc01e0e2d47f1a322ee1ceed1705"
+  },
+  "restart_boundary": "API Python processes only; PostgreSQL server not restarted",
+  "phases": [
+    {
+      "phase": "create",
+      "exit": 0
+    },
+    {
+      "phase": "restart-delete",
+      "exit": 0
+    },
+    {
+      "phase": "restart-deleted",
+      "exit": 0
+    }
+  ],
+  "status": "PASS"
+}

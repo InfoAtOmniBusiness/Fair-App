@@ -1,0 +1,23 @@
+{
+  "base_commit": "ecdd53256e5aa5f4ba18c7738882401dc05983aa",
+  "original_worktree": "/tmp/fair-pr1-postgres-acceptance",
+  "review_copy": "/tmp/fair-pr1-pg16-independent-rr6iur_0",
+  "source_sha256": {
+    "api/db.py": "91eee716302f326a92aa7b526097b23122d75838a8e2398c469af36e30033c29",
+    "api/index.py": "616bad1521fdb96ebb0cb8455248991d5818c10053ef46cf888f10da5cf1b108",
+    "api/main.py": "6a4d0d886eec421c07f0c1c373eceba312e9a380c830a2b34837cad14e0fb56c",
+    "api/requirements.txt": "6857a24133af441cb40a9b4480beb95efd678f5834eaaab50fedfd9962eea096",
+    "api/seed.py": "bb8f00238d78f4025c96e41c64327250fd890697b0f10b25dba787d5c2f520c4",
+    "api/services.py": "fe6a0c4f75579005ff5b180a1be20a9891cd3b7f76c87b107f7622ac9f320e2e",
+    "api/smoke_test.py": "595b9294cfebdef1d6b07359993cd4435aea2b00152c41a66e4c19d8d89b7c7a",
+    "qa/postgres-runtime/README.md": "b027cd87aaa6490d7eebf198260aff389d4ee25c1fd4e6eebf7da29fac50372f",
+    "qa/postgres-runtime/SHA256SUMS": "36bff10b2cadc693614250642348cba779cebb5d38ba3d86f8c46486a973977e",
+    "qa/postgres-runtime/evidence/author-status.json": "b2586cf5f217bf46eefcc35dc0e53759b58944f065d01b34c5cce00f5a9f65b4",
+    "qa/postgres-runtime/evidence/offline-guards.txt": "8fc02619eb2e7432b824433e464d04a0e8761c5afa5a1c9a7c20363bce96ecb6",
+    "qa/postgres-runtime/evidence/syntax.txt": "4f6322540c316885ca893bf212420c1547410925af629910fd7cd9468a5fd314",
+    "qa/postgres-runtime/guard.py": "d53ef22b148e351a27cd6dd176fa2261d6b4073146960fd32f1d5a01c64838b3",
+    "qa/postgres-runtime/run.py": "56682225e18cdc98cb509c2222d1d827aee2d4726fbc595450275003f43770aa",
+    "qa/postgres-runtime/test-guards.py": "bd7e75efdc03919e3d1fe182e5becd809ea0cc01e0e2d47f1a322ee1ceed1705"
+  },
+  "author_worktree_status": "?? qa/postgres-runtime/\n"
+}

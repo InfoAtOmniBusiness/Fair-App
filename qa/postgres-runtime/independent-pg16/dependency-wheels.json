@@ -1,0 +1,20 @@
+[
+  {
+    "package": "psycopg",
+    "version": "3.2.3",
+    "filename": "psycopg-3.2.3-py3-none-any.whl",
+    "bytes": 197934,
+    "sha256": "644d3973fe26908c73d4be746074f6e5224b03c1101d302d9a53bf565ad64907",
+    "index_metadata_url": "https://pypi.org/pypi/psycopg/3.2.3/json",
+    "wheel_url": "https://files.pythonhosted.org/packages/ce/21/534b8f5bd9734b7a2fcd3a16b1ee82ef6cad81a4796e95ebf4e0c6a24119/psycopg-3.2.3-py3-none-any.whl"
+  },
+  {
+    "package": "psycopg-binary",
+    "version": "3.2.3",
+    "filename": "psycopg_binary-3.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "bytes": 4188374,
+    "sha256": "64a607e630d9f4b2797f641884e52b9f8e239d35943f51bef817a384ec1678fe",
+    "index_metadata_url": "https://pypi.org/pypi/psycopg-binary/3.2.3/json",
+    "wheel_url": "https://files.pythonhosted.org/packages/9f/5f/8afc32b60ee8bc5c4af51e7cf6c42d93a989a09609524d0a393106e300cd/psycopg_binary-3.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  }
+]

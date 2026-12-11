@@ -1,0 +1,18 @@
+WARNING: password file "/dev/null" is not a plain file
+WARNING: password file "/dev/null" is not a plain file
+PASS GET /api/watchlist status 401
+(trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/home/magnus-cc/fair-pr1-pg16-independent-jpuegth5/venv/lib/python3.12/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+PASS POST /api/auth/register status 200
+PASS POST /api/watchlist status 201
+PASS POST /api/auth/register status 200
+PASS POST /api/watchlist status 201
+PASS POST /api/watchlist status 409
+PASS GET /api/watchlist status 200
+PASS DELETE /api/watchlist/1 status 404
+PASS persisted bcrypt a
+PASS persisted bcrypt b
